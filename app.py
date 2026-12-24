@@ -64,6 +64,9 @@ def home():
         <tr><th>Short link</th><th>Original</th><th>Clicks</th></tr>
         {rows}
     </table>
+        <form method="post" action="/clear">
+        <button>Clear history</button>
+    </form>
     """
 @app.route("/<code>")
 def follow(code):
@@ -78,6 +81,14 @@ def follow(code):
     conn.commit()
     conn.close()
     return redirect(row[0])
+
+@app.route("/clear", methods=["POST"])
+def clear():
+    conn = sqlite3.connect(DB)
+    conn.execute("DELETE FROM links")
+    conn.commit()
+    conn.close()
+    return redirect("/")
 
 if __name__ == "__main__":
     app.run(debug=True)
